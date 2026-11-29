@@ -2,71 +2,105 @@
 
 **Da ocorrência à solução.**
 
-MVP acadêmico desenvolvido para o Challenge 2026 FIAP + OTIS. O OtisFlow centraliza registros de operação e manutenção de elevadores para apoiar triagem, priorização, despacho, acompanhamento e análise do histórico.
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
 
-## Problema e proposta
+MVP acadêmico desenvolvido para o Challenge 2026 FIAP + OTIS, voltado ao gerenciamento de ocorrências, operações e manutenção de elevadores.
 
-Ocorrências recebidas por canais diferentes podem ficar dispersas, dificultando a identificação de urgência, a organização da fila e o acompanhamento do atendimento. O OtisFlow reúne as informações em uma central e registra as mudanças do chamado, apoiando decisões mais ágeis e rastreáveis.
+[**Demonstração online**](https://otisflow-six.vercel.app/) | [**Vídeo pitch**](https://youtu.be/Qhrrqjleoms)
 
-## O que é possível demonstrar
+## Sobre o projeto
 
-- Painel com indicadores e gráficos calculados a partir dos registros disponíveis.
-- Central com busca ampliada por chamado, pessoa, local ou técnico, filtros por prioridade, categoria, status e período, exportação CSV e despacho em lote dos chamados selecionados, com evento de auditoria por registro.
-- Relatório CSV de passagem de turno com resumo das emergências, chamados sem técnico, prazos e último evento, gerado a partir da fila atual.
-- Cadastro próprio de equipamentos com edifício, localização, modelo, série, região, situação operacional, data de instalação e contrato; ativos cadastrados sem ocorrência também aparecem no inventário.
-- Formalização de equipamentos que só existiam no histórico, edição do cadastro, filtros por condição e identificação e preenchimento contextual de edifício/endereço/região ao abrir chamado pelo ativo.
-- Histórico de ocorrências e chamados ativos conectado ao cadastro técnico do equipamento.
-- Abertura e edição de ocorrência com cliente separado do edifício, validação, prioridade calculada por regras explicáveis e transições de status controladas.
-- Ordenação da central por data, prioridade ou prazo; classificação desacoplada em `js/classification.js`, com regras determinísticas e explicáveis.
-- Detalhes do chamado, atribuição de técnico, atualização de status, observações e resumo obrigatório para conclusão.
-- Procedimento digital por chamado, com etapas persistidas, histórico de conclusão/reabertura e bloqueio do encerramento enquanto houver etapas pendentes.
-- Relatório de serviço imprimível/salvável em PDF após conclusão, com ativo, local, técnico, pedido, checklist, solução e linha do tempo.
-- Cadastro e edição demonstrativa da equipe, com sugestão assistida por especialidade, região, disponibilidade e carga ativa.
-- Prazos demonstrativos por prioridade, com edição local e sinalização de vencimento.
-- Escalonamento gradual e configurável para chamados sem atribuição, com motivo registrado no histórico.
-- Registro de canal de entrada, etapas operacionais e marcos de atendimento humano em ocorrências prioritárias.
-- Atualização entre abas abertas no mesmo navegador via BroadcastChannel; armazenamento segue local ao navegador.
-- Análise de recorrências pelo histórico, janela de tempo e exportação CSV correspondente ao período escolhido.
-- Atalho para abrir uma revisão preventiva a partir de padrões repetidos; o operador revisa e confirma o novo chamado.
-- Tema claro/escuro com preferência salva no navegador e aplicada em todos os módulos.
-- Layout responsivo para desktop e celular, incluindo navegação compacta e tabelas com rolagem própria.
+Ocorrências recebidas por diferentes canais podem gerar informações dispersas, dificultando a identificação de urgências, a organização da fila e o acompanhamento dos atendimentos.
 
-As regras apoiam a triagem. Passageiro preso é sinalizado como crítico e a tela permite registrar confirmações realizadas pelos responsáveis, sem fornecer instruções de resgate ou acionar equipes. O sistema não substitui emergência, avaliação profissional ou processos da OTIS. A análise de recorrência descreve apenas registros passados; ela não prevê falhas futuras.
+O OtisFlow centraliza essas informações em uma plataforma que auxilia na triagem, priorização, atribuição de técnicos e análise do histórico operacional.
 
-## Executar localmente
+## Principais funcionalidades
 
-Não é necessário instalar dependências ou configurar uma API.
+### Dashboard
 
-1. Abra `index.html` no navegador; ou sirva esta pasta com um servidor estático local.
-2. Use os registros fictícios para navegar pelos módulos e testar os fluxos.
-3. Registre uma ocorrência, abra seus detalhes, atribua um técnico, altere o status e consulte o painel atualizado.
+- Indicadores operacionais e gráficos dinâmicos.
+- Acompanhamento de ocorrências e prioridades.
+- Monitoramento de prazos e situações de risco.
 
-Os dados são armazenados no `localStorage` do navegador. Abas do mesmo navegador podem refletir atualizações em tempo real, mas os dados não são compartilhados entre pessoas, navegadores ou dispositivos. O seletor Operador/Técnico/Gestor serve apenas para demonstração: não existe autenticação nem controle de acesso real.
+### Gerenciamento de ocorrências
 
-Para reiniciar a demonstração, remova a chave `otisflow.mvp.v1` do armazenamento local do site no navegador e recarregue a página. Os registros iniciais são fictícios e não representam dados reais da OTIS.
+- Cadastro, edição e acompanhamento de chamados.
+- Classificação automática baseada em regras determinísticas e explicáveis.
+- Busca, filtros e ordenação por prioridade, data e prazo.
+- Atribuição de técnicos e despacho em lote.
+- Controle das transições de status.
+- Checklist operacional e histórico de atendimento.
+- Exportação CSV e relatórios de serviço em PDF por impressão.
+- Relatório de passagem de turno.
 
-## Tecnologias e estrutura
+### Equipamentos
 
-- HTML semântico, CSS responsivo e JavaScript puro.
-- Persistência demonstrativa no `localStorage`.
-- Gráficos SVG/CSS gerados no próprio navegador.
-- Sem dependências externas ou integrações com sistemas da OTIS.
+- Cadastro e edição de ativos.
+- Consulta ao histórico de ocorrências.
+- Monitoramento da situação operacional.
+- Integração entre equipamentos e chamados.
+
+### Equipe técnica
+
+- Cadastro e gerenciamento de profissionais.
+- Sugestão de técnicos por especialidade, região, disponibilidade e carga de trabalho.
+- Organização dos atendimentos atribuídos.
+
+### Recorrências
+
+- Identificação de padrões no histórico de ocorrências.
+- Filtros por período.
+- Exportação de relatórios.
+- Abertura assistida de revisões preventivas.
+
+### Gestão de SLA
+
+- Prazos configuráveis por prioridade.
+- Sinalização de vencimentos.
+- Escalonamento gradual de chamados sem atribuição.
+- Registro dos motivos de escalonamento.
+
+### Experiência do usuário
+
+- Interface responsiva para desktop e dispositivos móveis.
+- Modo claro e escuro.
+- Persistência das preferências e dos registros.
+- Sincronização entre abas do mesmo navegador.
+- Lixeira e gerenciamento de backups.
+
+## Tecnologias utilizadas
+
+| Tecnologia | Aplicação |
+| --- | --- |
+| HTML5 | Estruturação das interfaces |
+| CSS3 | Estilização, responsividade e temas |
+| JavaScript | Interações, validações e regras de negócio |
+| LocalStorage | Persistência local dos dados |
+| BroadcastChannel | Comunicação entre abas |
+| SVG | Visualização de indicadores e gráficos |
+| Git e GitHub | Versionamento e colaboração |
+| Vercel | Publicação da aplicação |
+
+## Arquitetura e estrutura
 
 ```text
 .
-├── index.html                 # dashboard
+├── index.html
 ├── assets/
-│   └── otisflow-icon.svg       # marca do site e favicon
+│   └── otisflow-icon.svg
 ├── pages/
-│   ├── ocorrencias.html       # central e registro
-│   ├── equipamentos.html      # registro de ativos e histórico
-│   ├── equipe.html            # gestão e despacho
-│   ├── recorrencias.html      # análise histórica
-│   └── sla.html               # prazos demonstrativos
+│   ├── ocorrencias.html
+│   ├── equipamentos.html
+│   ├── equipe.html
+│   ├── recorrencias.html
+│   └── sla.html
 ├── css/
-│   ├── base.css               # sistema visual compartilhado
-│   ├── theme.css              # cores e componentes do tema escuro
-│   ├── responsive.css         # ajustes compartilhados para telas estreitas
+│   ├── base.css
+│   ├── theme.css
+│   ├── responsive.css
 │   ├── dashboard.css
 │   ├── ocorrencias.css
 │   ├── equipamentos.css
@@ -74,29 +108,64 @@ Para reiniciar a demonstração, remova a chave `otisflow.mvp.v1` do armazenamen
 │   ├── recorrencias.css
 │   └── sla.css
 ├── js/
-│   ├── app.js                 # regras, persistência e interações
-│   ├── classification.js      # regras de triagem testáveis
-│   └── theme-init.js          # aplica a preferência de tema antes dos estilos
+│   ├── app.js
+│   ├── classification.js
+│   └── theme-init.js
 └── README.md
 ```
 
-Cada módulo possui seu próprio HTML e CSS específico. `css/base.css`, `css/theme.css` e `css/responsive.css` compartilham a navegação, o sistema visual e os ajustes de tela. O JavaScript mantém o estado e os fluxos integrados, enquanto a classificação fica isolada para facilitar manutenção. Os testes automatizados de desenvolvimento ficam fora do pacote do site e não são necessários para executá-lo. A preferência de tema fica na chave `otisflow.theme`, separada dos dados operacionais da demonstração.
+Cada módulo possui sua própria estrutura HTML e CSS. Os estilos compartilhados mantêm a consistência visual da aplicação.
 
-## Referências funcionais
+O arquivo `app.js` concentra o estado, a persistência e os fluxos operacionais, enquanto `classification.js` isola as regras de classificação para facilitar sua manutenção.
 
-A organização das telas e fluxos considera padrões documentados em produtos de manutenção e despacho: ordens associadas a ativos, contexto histórico por equipamento, procedimentos com etapas rastreáveis, relatórios de serviço, seleção de técnicos por competência e carga, além de prazos visíveis por prioridade. Estas referências servem como inspiração de produto; o MVP não copia processos proprietários nem integra com esses serviços.
+## Executar localmente
 
-- [MaintainX — About Work Orders](https://help.getmaintainx.com/about-work-orders) e [About Assets](https://help.getmaintainx.com/about-assets): histórico por ativo, ordens reativas e preventivas.
-- [MaintainX — Complete a Work Order](https://help.getmaintainx.com/complete-a-work-order), [What's in a Service Report](https://help.getmaintainx.com/what-is-in-service-report) e [About Service Reports](https://help.getmaintainx.com/about-service-reports): execução de procedimentos, rastreio por etapa e relatório compartilhável/imprimível.
-- [ServiceNow — Manage work order tasks](https://www.servicenow.com/docs/r/field-service-management/manage-work-order-tasks.html) e [What is Field Service Management?](https://www.servicenow.com/products/field-service-management/what-is-fsm.html): despacho, disponibilidade, especialidade, carga e contexto da tarefa.
-- [Zendesk — Defining SLA policies](https://support.zendesk.com/hc/en-us/articles/4408829459866-Defining-SLA-policies): metas de resposta e resolução relacionadas a prioridade.
+Não é necessário instalar dependências.
 
-## Publicação estática
+1. Clone o repositório:
 
-O aplicativo é composto por arquivos estáticos. Publique a estrutura completa de pastas, mantendo os caminhos relativos. `index.html` fica na raiz e as telas complementares em `pages/`. Não há comando de build. Depois da publicação, abra a URL pública em uma janela anônima e confirme a navegação e o fluxo de registro. O armazenamento continua sendo local ao navegador de cada visitante; uma versão multiusuário exigiria API, banco de dados e autenticação.
+```bash
+git clone https://github.com/B-rya-n/OtisFlow.git
+```
 
-## Dados e equipe
+2. Acesse a pasta:
 
-O primeiro acesso carrega 12 registros demonstrativos fictícios e cinco técnicos igualmente fictícios. Novos chamados, técnicos e parâmetros de SLA ficam no navegador da pessoa que os cadastrou. A demonstração inclui diversidade suficiente para observar filtros, prioridades, status, indicadores e recorrências. Os tempos e escalonamentos são parâmetros acadêmicos configuráveis, não SLAs ou regras oficiais OTIS; escalonamentos automáticos só atuam em chamados não atribuídos, avançam um nível por vez e não criam criticidade automaticamente. A análise de recorrência é descritiva e limitada ao histórico disponível.
+```bash
+cd OtisFlow
+```
 
-Integrantes 
+3. Abra o arquivo `index.html` no navegador ou utilize a extensão Live Server do VS Code.
+
+## Limitações do MVP
+
+O OtisFlow é um projeto acadêmico demonstrativo.
+
+- Os registros e profissionais apresentados são fictícios.
+- Os dados são armazenados localmente no navegador.
+- Não existe autenticação ou controle de acesso real.
+- Não há integração com sistemas oficiais da OTIS.
+- Os parâmetros de SLA são demonstrativos e configuráveis.
+- A análise de recorrências é descritiva e não prevê falhas futuras.
+- O sistema não substitui procedimentos oficiais de emergência ou avaliação profissional.
+
+Uma evolução para ambiente multiusuário exigiria implementação de API, banco de dados e autenticação.
+
+## Referências
+
+- [MaintainX — Work Orders](https://help.getmaintainx.com/about-work-orders)
+- [MaintainX — Assets](https://help.getmaintainx.com/about-assets)
+- [MaintainX — Service Reports](https://help.getmaintainx.com/about-service-reports)
+- [ServiceNow — Field Service Management](https://www.servicenow.com/products/field-service-management/what-is-fsm.html)
+- [Zendesk — SLA Policies](https://support.zendesk.com/hc/en-us/articles/4408829459866-Defining-SLA-policies)
+
+As referências foram utilizadas como inspiração funcional para o desenvolvimento do MVP.
+
+## Equipe de desenvolvimento
+
+- Renato Bryan Severiano Reis Oliveira
+- Abner Vinicius Ferreira Botura
+- [Vinicius Martins Dalpissol](https://github.com/VinasDpz)
+
+---
+
+Projeto acadêmico — Engenharia de Software | FIAP | Challenge OTIS 2026
